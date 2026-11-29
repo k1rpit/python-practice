@@ -980,6 +980,53 @@
 #data = sorted(data,key=sort_data)[::-1]
 #print(data)
 
+
+
+
+#********************************
+#***[РЕГУЛЯРНЫЕ ВЫРАЖЕНИЯ re]****
+# #******************************
+"""
+якоря - ^-начао $-конец
+"""
+"""
+import re
+data = 'AS/AS/AS/DC/AS/CD/12/AD/3'
+result_match = re.match('AS',data)
+result_found = re.search('AS',data)
+result_full = re.findall('AS',data)
+result_split = re.split('/',data)
+result_maxsplit = re.split('/',data,maxsplit=4)
+result_sub = re.sub('A','$R1',data)
+result_fullmatch = re.fullmatch('AS/AS/AS/DC/AS/CD/12/AD/3',data)
+print('"AS" в начали строки:\t',result_match.span())
+print('первая "AS" в строкe:\t',result_found)
+print('все "AS" в  строке:\t',result_full)
+print('разделения после "/" в  строке:\t',result_split)
+print('разделения после "/" в  строке 4 раза:\t',result_maxsplit)
+print('замена "A" на "$R1" в  строке:\t',result_sub)
+print('является ли строчка "AS/AS/AS/DC/AS/CD/12/AD/3" полностью:\t',result_fullmatch)
+"""
+
+
+'''
+'''
+
+#ip = '10.20.10.104'
+#num_symb_ip = re.findall('\.',ip)
+#print(num_symb_ip)
+#if len(num_symb_ip) != 3:
+#    print('IP invalid ->\t','\'',ip,'\'')
+
+
+#data_version = 'CloseSSH: 10.20.30'
+#if data_version:
+    #data_main_vrs = re.split('\.',data_version,maxsplit=2)[:-1]
+#    print(data_main_vrs)
+
+'''
+'''
+
 # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 # !!!!!!!!!!!!!                                                    !!!!!!!!!!!!!
@@ -2436,4 +2483,3 @@ check_port: CheckPort = CheckPort(p='4451')
 print(check_port)
 '''
 
-        
