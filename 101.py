@@ -2483,3 +2483,174 @@ check_port: CheckPort = CheckPort(p='4451')
 print(check_port)
 '''
 
+#𒈙𒈙𒈙{[(Перегрузка операторов)]}𒈙𒈙𒈙
+
+"""
+class ScanNode:
+    def __init__(self,*,port: int) -> None:
+        self.target_port = port
+
+    def __str__(self) -> str:
+        return f'port:\t{str(self.target_port)}'
+
+    def __add__(self,n) -> int:
+        if type(n) == int:
+            val = self.target_port+n
+        else:
+            val = 0
+
+        return ScanNode(port=val)
+
+scan = ScanNode(port=21)
+print(scan)
+ssh = scan + 1
+print(ssh)
+"""
+
+'''
+class VersionControl:
+
+    def __init__(self,vers):
+        self.verssion = vers
+
+    def __bool__(self):
+        if type(self.verssion) == int:
+            return True
+        else:
+            return False
+
+    def __add__(self,n):
+        if self:
+            verssion_new = self.verssion + n
+        else:
+            verssion_new = 0
+
+        return VersionControl(verssion_new)
+
+    def __sub__(self,n):
+        if self:
+            verssion_old = self.verssion - n
+        else:
+            verssion_old = 0
+
+        return VersionControl(verssion_old)
+
+    def __str__(self):
+        return f'{str(self.verssion)}'
+
+vers_contr = VersionControl(3)    
+print('verssion:\t',vers_contr)
+vers_contr_new = vers_contr + 1
+print(vers_contr_new)
+vers_contr_old = vers_contr - 2
+print(vers_contr_old)
+'''
+
+'''
+class SysCallAccessControlKERNEL:
+    def __init__(self,*,ring: int) -> None:
+        self.ring = ring
+
+
+    def __bool__(self):
+        if type(self.ring) == int and 0 <= self.ring <= 3:
+            return True
+        else:
+            return False
+
+    def __add__(self,n):
+        if self:
+            finall_ring_elevated = self.ring + n
+        else:
+            finall_ring_elevated =  3
+        return SysCallAccessControlKERNEL(ring=finall_ring_elevated)
+
+    def __sub__(self,n):
+        if self:
+            finall_ring_reduced = self.ring - n
+        else:
+            finall_ring_reduced =  3
+        return SysCallAccessControlKERNEL(ring=finall_ring_reduced)
+
+    def __int__(self):
+        if type(self.ring) == int:
+            return int(self.ring)
+        else:
+            return 0
+
+    def __str__(self):
+        return f'ring:\t{self.ring}'
+
+sys_acces = SysCallAccessControlKERNEL(ring=3)
+print(sys_acces)
+print(int(sys_acces))
+
+sys_acces_new = sys_acces - 3 + 1
+print(sys_acces_new)
+print(int(sys_acces_new))
+'''
+"""
+pross_user = ['game','web','sys','user','bin','virus']
+class SysCallPosixWrite():
+    def __init__(self,usr_lst: list,pros_add: str) -> None:
+        self.pross_add = pros_add
+        self.prosses = []
+
+        if type(usr_lst) == list:
+            for p in usr_lst:
+                self.prosses.append(p)
+
+    
+
+    def __str__(self):
+        return f'prosses os:\t{str(self.prosses)}'
+    
+    def __pos__(self):
+        x = self.prosses[-1]
+        del self.prosses[-1]
+        self.prosses.append(self.pross_add)
+        return self
+
+    def __neg__(self):
+       x = self.prosses[0]
+       del self.prosses[0]
+       self.prosses.insert(1,x)
+       return self
+
+    
+        
+
+
+
+sys_write = SysCallPosixWrite(pross_user,'anti-virus')
+print(+sys_write)
+print(-sys_write)
+print(sys_write)
+"""
+ports = [22,2222,80,443,3389,445,53]
+
+class ScanTcpPorts:
+    def __init__(self,p: list[int]) -> None:
+        self.ports = p
+
+    def __str__(self) -> str:
+        return f'ports:\n{str(self.ports)}'
+
+    def __pos__(self):
+        self.ports.append(8080)
+        return self
+
+    def __neg__(self):
+        self.ports.pop()
+        return self
+
+
+scan = ScanTcpPorts(ports)
+print(scan)
+print(-scan)
+print(+scan)
+print(scan)
+
+
+
+    
