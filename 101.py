@@ -2627,6 +2627,7 @@ print(+sys_write)
 print(-sys_write)
 print(sys_write)
 """
+'''
 ports = [22,2222,80,443,3389,445,53]
 
 class ScanTcpPorts:
@@ -2650,7 +2651,229 @@ print(scan)
 print(-scan)
 print(+scan)
 print(scan)
+'''
+
+
+#ꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮ>ДОСТУП К АТРЕБУТАМ>ꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮ
+"""
+class DataBase:
+    def __getattribute__(self,name):
+        print(f'поля DataBase:\t{name=}')
+        return object.__getattribute__(self,name)
+
+    def __getattr__(self,name):
+        print('Нету такого поля:\t',name,'!')
+        return 'DataBase:\t'+name
+
+
+class DataStore:
+    def __getattribute__(self,name):
+        print(f'поля DataStore:\t{name=}')
+        try:
+            res = object.__getattribute__(self,name)
+        except AttributeError:
+            res = 'Нету такого поля:\t'+name+'!'
+
+        return res
+
+data_b = DataBase()
+data_b.value = 12
+print('Полe Value:\t',data_b.value)
+print('еще раз:\t',object.__getattribute__(data_b,"value"))
+data_b.value = 342443
+print('Полe Value:\t',data_b.value)
+
+print(f'\033[33m---\033[0m'*32)
+
+data_s = DataStore()
+print(data_s.data)
+data_s.data = [12, 342443]
+print('Поле data:\t',data_s.data)
+print('еще раз:\t',object.__getattribute__(data_s,"data"))
+data_s.data = [2,4087,109,84,3,2]
+print('Поле data:\t',data_s.data)
+print(data_s.data_game)
+"""
+
+'''
+class SysCallShowRam:
+    def __init__(self):
+        self.ram = '16gb'
+
+    def __getattribute__(self,name):
+        print(f'{name}:')
+        return object.__getattribute__(self,name)
+
+    def  __getattr__(self,name):
+        print('Нету такого параметра:')
+        return 'SysCallShowRam:\t'+name
+
+sys_ram = SysCallShowRam()
+print(sys_ram.ram1)
+'''
+'''
+class ShowPort:
+    def __init__(self):
+        self.ssh = 22
+        self.telnet =  23
+        self.smb = 445
+        self.vnc = 5900
+        self.ftp = 21
+
+    def __getattribute__(self,port):
+        print(f'\033[32mбыл выбран:\t',port,f'\033[0m')
+        return object.__getattribute__(self,port)
+
+    def  __getattr__(self,port):
+        print(f'\033[1;31mвыбранный пункт:\t{port} не найден!\033[0m')
+        return f'error:\t'+ port
 
 
 
-    
+
+
+
+search_port = ShowPort()
+ssh=search_port.ssh
+print(ssh)
+'''
+
+
+
+"""
+class SysSocket:
+
+    def __setattr__(self,name,val):
+        if name == 'number' and type(val) != int:
+            res = 0
+        else:
+            res = val
+        self.__dict__[name] = res
+
+
+ss = SysSocket()
+
+ss.value = 'Обьект sys socket(ss)'
+print(f'{ss.value=}')
+ss.number = 123
+print(f'{ss.number=}')
+ss.number = 'Hello'
+print(f'{ss.number=}')
+ss.value = '321'
+print(f'{ss.value=}')
+ss.__dict__['number'] = 'SOCKET'
+print(f'{ss.number=}')
+"""
+'''
+class SetPort:
+    def __setattr__(self,name,value):
+        if name != 'port' or type(value) != int:
+            valid = None
+        else:
+            valid = value
+        self.__dict__[name] = valid
+
+set_port = SetPort()
+set_port.ip = '193.122.89.204'
+set_port.port = 22
+print(f'{(set_port.ip)=}',f'{set_port.port=}',sep='|')
+'''
+"""
+class DataStore:
+
+    def __getattr__(self,name) -> tuple[bool,str]:
+        return False, 'такого обьекта нету'
+
+    def __delattr__(self,name):
+        if name == 'main':
+            print('Такой обьект нельзя удалять!')
+
+        else:
+            object.__delattr__(self,name)
+
+
+data_s = DataStore()
+data_s.value = 'Data_s'
+print(f'{data_s.value=}')
+del data_s.value
+print(f'{data_s.value=}')
+data_s.ssh = 2222
+print(f'{data_s.ssh=}')
+data_s.main = 'main data!'
+print(f'{data_s.main=}')
+del data_s.main
+print(f'{data_s.main=}')
+del data_s.__dict__["main"]
+print(f'{data_s.main=}')
+"""
+
+'''
+class DelOnlyPort:
+
+
+
+    def __delattr__(self,name):
+        if name == 'port':
+            print('Можно удалять только\tport!')
+        else:
+            object.__delattr__(self,name)
+
+
+    def __getattr__(self,name) -> tuple[bool,str]:
+        return False, 'такого обьекта нету'
+
+
+d = DelOnlyPort()
+d.port = 21
+d.ip = '192.122.30.98'
+
+print(f'ip:\t{d.ip=},port:\t{d.port=}')
+
+del d.port
+del d.ip 
+
+
+print(f'ip:\t{d.ip=},port:\t{d.port=}')
+'''
+
+
+'''
+class Scan():
+    def __init__(self,ip,port):
+        self.port: int= port
+        self.ip: str = ip
+        self.ЫЫЫxxЫЫыыЫ = b'0x832748134987245'
+
+
+    def  __setattr__(self,name,value):
+        if name not in ('ip','port'):
+                res = None
+                print('invalid data!')
+        else:
+                res = value
+                self.__dict__[name] = res
+
+    def __getattr__(self,name):
+        print('Нету такого обьекта!')
+        return None
+
+    def __delattr__(self,name):
+        if name in ('ip','port'):
+            print('Такой обьект нельзя удалять!')
+
+        else:
+            object.__delattr__(self,name)
+
+
+
+s = Scan('192.120.6.78',22)
+
+print(f'{s.ip=},{s.port=},{s.local=}')
+del s.port
+del s.ip
+
+print(f'{s.ip=},{s.port=},{s.local=}')
+'''
+
+
+# ◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤ [ ИНДЕКСАЦИЯ ОБЪЕКТОВ ] ◥◣◥◣◥◣◥◣◥◣◥◣◥◣◥◣◥◣
