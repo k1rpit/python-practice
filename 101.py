@@ -2874,6 +2874,148 @@ del s.ip
 
 print(f'{s.ip=},{s.port=},{s.local=}')
 '''
+'''
+from random import choice
+data_num = [1,2,3]
+MAIN_NUM = choice(data_num)
 
+class DynamicClass:
+    def __init__(self):
+        if MAIN_NUM == 1:
+            self.data1 = 1
+        elif MAIN_NUM == 2:
+            self.data2 = 2
+        elif MAIN_NUM == 3:
+            self.data3 = 3
+
+    def __getattr__(self,name):
+        print('ТАКОГО ОБЬЕКТА НЕТУ!')
+        return None
+
+
+class_d = DynamicClass()
+print(f'{class_d.data1=}|{class_d.data2=}|{class_d.data3=}')
+'''
 
 # ◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤ [ ИНДЕКСАЦИЯ ОБЪЕКТОВ ] ◥◣◥◣◥◣◥◣◥◣◥◣◥◣◥◣◥◣
+'''
+class ShowPotr:
+
+    def __getitem__(self,_):
+        return self.ports[_]
+
+    def __setitem__(self,_,p):
+        self.ports[_] = p
+
+    def __delitem__(self,_):
+        del self.ports[_]
+
+    def __len__(self):
+        return len(self.ports)
+
+    def __str__(self):
+        return str(self.ports)
+
+
+s_p = ShowPotr()
+s_p.ports = [5900,3389,5800]
+print(s_p)
+for _ in range(len(s_p)):
+    print(s_p[_],end=' ')
+print()
+
+s_p[0] = 22
+print(s_p)
+del s_p[1]
+print(s_p)
+'''
+
+'''
+class DataStore:
+
+    def __init__(self,*,data: list)-> None:
+        self.data: list = data
+
+    def __getitem__(self,_):
+        if self:
+            return self.data[_]
+        else:
+            print('ERROR!')
+
+
+    def __setitem__(self,_,d):
+        if self:
+            self.data[_] = d
+        else:
+           print('ERROR!')
+
+
+    def __bool__(self) -> bool:
+        
+            if type(self.data) != list:
+                return False
+            else:
+                return True
+        
+
+
+    def __str__(self) -> str:
+        return f"data:\t{str(self.data)}"
+
+    def __neg__(self):
+        if self:
+            self.data = []
+        else:
+            print('ERROR!')
+
+
+data_s = DataStore(data=[1])
+data_s[0] = 0
+print(data_s)
+-data_s
+print(data_s)
+'''
+
+'''
+class Scan:
+    def __init__(self,ip: str):
+        self.ip = ip
+
+    def scan(self):
+        print('scan...',self.ip)
+        for _ in self.ports:
+            print(_,end=" ")
+        print()
+
+
+    def __getattr__(self,name):
+        print('Вы не создали список портов,будет использован стандартный')
+        return [22,2222,3389,80,443]
+    
+    def __getitem__(self,_):
+        return self.ports[_]
+
+    def __setitem__(self,_,p):
+        self.ports[_] = p
+
+    def __delitem__(self,_):
+        del self.ports[_]
+
+s = Scan(ip='192.122.122.122')
+s.ports = [23,21,20]
+s.scan()
+print(s[1])
+s[1] = 2121
+print(s[1])
+print(s[::-1])
+
+del s.ports
+s.scan()
+'''
+это чтобы знал как много тут строк кода
+
+
+
+    
+
+    
