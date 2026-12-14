@@ -2850,6 +2850,7 @@ class Scan():
                 res = None
                 print('invalid data!')
         else:
+#ꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮꙮ>ДОСТУП К АТРЕБУТАМ>ꙮꙮꙮꙮꙮꙮ
                 res = value
                 self.__dict__[name] = res
 
@@ -3013,9 +3014,79 @@ del s.ports
 s.scan()
 '''
 
+# \.\.\.\.\.\.\.\.\.\.\.\<<<>ВЫЗОВ ОБЬЕКТОВ<>>>\.\.\.\.\.\.\.\.\.\.\.\
+'''
+class Scan:
+    def __call__(self,*,ip: str,port: int) -> bool:
+        print(f'scan:\t{ip}|port:\t{port}')
+        return True
+
+s = Scan()
+is_exsit_port = s(ip='92.23.5.10',port=22)
+print(is_exsit_port)
+'''
+
+#[▰▱▰▱▰▱▰▱▰▱▰▱▰▱▰▱▰▱▰▱《 ИТЕРАТОРЫ 》 ▰▱▰▱▰▱▰▱▰▱▰▱▰▱▰▱▰▱▰▱]
+"""
+cve = iter(['CVE-2019-0708','CVE-2024-3094','CVE-2026-142748'])
+
+try:
+    print(f'1.\t{next(cve)}')
+    print(f'2.\t{next(cve)}')
+    print(f'3.\t{next(cve)}')
+    print(f'4.\t{next(cve)}')
+except StopIteration:
+    print('Всё!')
+"""
+"""
+class FullShowPorts():
+    def __init__(self,*ports):
+        P =[]
+        for _ in ports:
+            if type(_) == int:
+                P.append(_)
+
+        self.nums =P
+
+    def __iter__(self):
+        return StartShow(self.nums)
 
 
+class StartShow():
+    def __init__(self,nums):
+        P = []
+        for _ in nums:
+            if _ < 10 and _ > 0:
+                P.append(_)
+        self.digits = P
+        self.posititon = -1
 
-    
 
-    
+    def __next__(self):
+        self.posititon+=1
+        if self.posititon<len(self.digits):
+            return self.digits[self.posititon]
+        else:
+            raise StopIteration
+
+A = FullShowPorts(8,22,21,1,80,443,'ssh',2222,-1)
+B = iter(A)
+
+try:
+    while True:
+        print(next(B),end=',')
+except StopIteration:
+    ...
+"""
+
+
+# ╔══════════════════════════════════════════════════════╗
+# ║  ███████╗███╗   ██╗██████╗      ██████╗  ██████╗ ██████╗║
+# ║  ██╔════╝████╗  ██║██╔══██╗    ██╔═══██╗██╔═══██╗██╔══██╗║
+# ║  █████╗  ██╔██╗ ██║██║  ██║    ██║   ██║██║   ██║██████╔╝║
+# ║  ██╔══╝  ██║╚██╗██║██║  ██║    ██║   ██║██║   ██║██╔═══╝║
+# ║  ███████╗██║ ╚████║██████╔╝    ╚██████╔╝╚██████╔╝██║   ║
+# ║  ╚══════╝╚═╝  ╚═══╝╚═════╝      ╚═════╝  ╚═════╝ ╚═╝  ║
+# ╚══════════════════════════════════════════════════════╝
+
+
