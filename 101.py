@@ -3090,3 +3090,90 @@ except StopIteration:
 # ╚══════════════════════════════════════════════════════╝
 
 
+# ;^^^^^^^^^^^^^^  -{потоки}-  ^^^^^^^^^^^^^^; 
+"""
+from threading import Thread
+from time import sleep
+
+def ScanTCP ():
+    for _ in range(21):
+        sleep(1.5)
+        print(f'[{_+1}] SCANtcp',sep=' ')
+
+
+def ScanUPD ():
+    for _ in range(21):
+        print(f'[{_+1}] SCANupd',sep=' ')
+        sleep(1)
+
+
+t=Thread(target=ScanUPD)
+t.start()
+ScanTCP()
+"""
+'''
+from threading import Thread
+from time import sleep
+
+ports = [22,2222,21,2121,20,23,2323,80,8080,443,8443]
+
+def ScanMain():
+    for p in ports:
+        sleep(0.1)
+        print(f'[{p}] in ScanMain')
+
+
+def ScanNOMain():
+    for p in ports:
+        sleep(0.1)
+        print(f'[{p}] in ScanNOMain')
+
+
+t = Thread(target=ScanMain)
+t.start()
+ScanNOMain()
+'''
+from threading import Thread
+import socket
+import time
+
+def time_func(func):
+    def wapper():
+        p1 = time.time()
+        func()
+        p2 = time.time()
+        res = p2 - p1
+        print(res)
+    return wapper
+IP = "51.158.102.71"
+PORTS = [2,21,2121,22,80,8080,53,23,55,1900]
+
+open_ports_1 = []
+open_ports_2 = []
+@time_func
+def scan_one():
+    for p in PORTS[:5]:
+        with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as sock:
+            sock.settimeout(0.4)
+            sock_res = sock.connect_ex((IP,p))
+            if sock_res == 0:
+                print(f'[{p}]\tscan_one')
+                open_ports_1.append(p)
+@time_func
+def scan_two():
+    for p in PORTS[5:]:
+        with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as sock:
+            sock.settimeout(0.4)
+            sock_res = sock.connect_ex((IP,p))
+            if sock_res == 0:
+                print(f'[{p}]\tscan_two')
+                open_ports_2.append(p)
+
+
+t_scan = Thread(target=scan_two)
+t_scan.start()
+scan_one()
+
+t_scan.join()
+finall_open_ports = open_ports_1 + open_ports_2
+print(finall_open_ports)
