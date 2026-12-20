@@ -3133,6 +3133,8 @@ t = Thread(target=ScanMain)
 t.start()
 ScanNOMain()
 '''
+
+'''
 from threading import Thread
 import socket
 import time
@@ -3177,3 +3179,131 @@ scan_one()
 t_scan.join()
 finall_open_ports = open_ports_1 + open_ports_2
 print(finall_open_ports)
+'''
+
+
+
+# ◢■■■■■■■■■■■■■■■■■■■■■ ДЕКОРАТОРЫ ■■■■■■■■■■■■■■■■■■■■■◣
+# ◥▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔◤
+'''
+def take(func):
+    def inner():
+        print('start')
+        func()
+        print('end')
+    return inner
+
+
+@take
+def make():
+    print('make...')
+
+make()
+'''
+
+'''
+def take(func):
+    def inner(*args,**kwargs):
+        print('start')
+        func(*args,**kwargs)
+        print('end')
+    return inner
+
+
+@take
+def make(*,data: str):
+    print('make...\t{}'.format(data))
+
+make(data='ftp')
+'''
+
+"""
+def take(func):
+    def inner(*args,**kwargs):
+        print('start')
+        res=func(*args,**kwargs)
+        print('end')
+        return res
+    return inner
+    
+
+@take
+def make(*,data: str) -> bool:
+    print('make...\t{}'.format(data))
+    return True
+
+res:bool = make(data='ftp')
+print(res)
+"""
+'''
+def retry_scan(func):
+    def inner_retry(*args,**kwargs):
+        for _ in range(1,4):
+            res = func(*args,**kwargs)
+            print(f'попытка:\t{_}')
+        return res
+    return inner_retry
+
+
+@retry_scan
+class Scan:
+    def __call__(self,*,ip: str,port: int) -> bool:
+        print('scan ip:\t%s\nport:\t%i' % (ip,port))
+        return True
+
+res_scan = Scan()(ip="192.0.12.12",port=22)
+print(res_scan)
+'''
+
+'''
+from pathlib import Path
+
+MAIN_PATH = Path(__file__)
+
+DATA_PATH = MAIN_PATH.parent / "data.txt"
+
+def check_stem(func):
+    def inner():
+        if MAIN_PATH.stem == '101':
+            func()
+        else:
+            print('Это поддельный файл!')
+    return inner
+
+
+
+
+def check_existence(func):
+    def inner():
+        if DATA_PATH.exists():
+            func()
+        else:
+            print('Нету такого файла')
+    return inner
+@check_stem
+@check_existence
+def read_data():
+    data = DATA_PATH.read_text(encoding='utf-8')
+    print(data)
+
+
+read_data()
+'''
+
+
+#***************************+_match/case_+***************************
+'''
+from sys import argv
+
+match argv[1:]:
+    case ['-1']:
+        print(1)
+    case ['-2']:
+        print(2)
+    case ['-3']:
+        print(3)
+    case ['-4']:
+        print(4)
+    case _ :
+        print('Не тот аргумент!')
+''' 
